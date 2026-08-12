@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart City + Agriculture | Interactive Model</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#07131f;color:#f7fbff}
+header{padding:25px 16px;text-align:center;background:linear-gradient(135deg,#075985,#16a34a)}
+h1{margin:0;font-size:28px} .sub{margin-top:7px}
+main{max-width:900px;margin:auto;padding:15px}
+.card{background:#102438;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 7px 25px #0005}
+h2{color:#8be9ff;margin-top:0}
+img{width:100%;border-radius:14px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button{border:0;border-radius:14px;padding:14px;background:#173b55;color:white;font-size:15px;text-align:left}
+button:active{transform:scale(.98)}
+#answer{line-height:1.6;margin-top:13px}
+.badge{display:inline-block;padding:7px 10px;background:#164e63;border-radius:18px;margin:3px}
+.magic{background:linear-gradient(135deg,#123b3d,#183153);border:1px solid #3ddc97}
+.small{font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+<header>
+<h1>🏙️ Smart City + 🌱 Sustainable Agriculture</h1>
+<div class="sub">Interactive Digital Guide to the Working Model</div>
+</header>
+<main>
+<section class="card">
+<h2>✨ The QR Magic</h2>
+<p>Scan the QR code beside the model and this page becomes your digital guide. Tap a feature below, then look at the same part on the physical model.</p>
+<div class="magic"><b>🎯 Exhibition trick:</b> Ask a visitor to choose any feature. The page explains it, and you demonstrate that part on the model.</div>
+</section>
+
+<section class="card">
+<h2>📸 Your Model</h2>
+<img src="model.png" alt="Smart City and Sustainable Agriculture working model">
+<p class="small">This guide is based on the model photo provided for the exhibition.</p>
+</section>
+
+<section class="card">
+<h2>🔎 Tap to Explore</h2>
+<div class="grid">
+<button onclick="show('solar')">☀️ Solar Power</button>
+<button onclick="show('wind')">🌬️ Wind Energy</button>
+<button onclick="show('rain')">🌧️ Rainwater Harvesting</button>
+<button onclick="show('water')">💧 Water Pump</button>
+<button onclick="show('waste')">♻️ Waste Management</button>
+<button onclick="show('farm')">🌱 Organic Farming</button>
+<button onclick="show('biogas')">🟡 Bio-Gas</button>
+<button onclick="show('house')">🏠 Smart House</button>
+<button onclick="show('road')">🛣️ Smart Road/Transport</button>
+</div>
+<div id="answer">Choose a feature to see its explanation.</div>
+</section>
+
+<section class="card">
+<h2>⚡ Components in Your Working Demonstration</h2>
+<p><span class="badge">🔋 9V batteries</span><span class="badge">⚙️ DC motors</span><span class="badge">💡 LED modules</span><span class="badge">🎛️ switches</span><span class="badge">🔌 connecting wire</span></p>
+<p>These are the electrical parts shown in the component photo you provided. The exact connection of each part can be described separately after the final wiring is fixed.</p>
+</section>
+
+<section class="card">
+<h2>🌍 Why This Model Matters</h2>
+<ul>
+<li>Combines smart-city ideas with sustainable agriculture.</li>
+<li>Shows renewable energy such as solar and wind.</li>
+<li>Demonstrates rainwater collection and water use.</li>
+<li>Shows waste segregation and recycling awareness.</li>
+<li>Connects technology with environmentally responsible farming.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🎤 30-Second Presentation</h2>
+<p>“This is a Smart City combined with sustainable agriculture. Our model demonstrates renewable energy through solar panels and wind energy, rainwater harvesting, water pumping, waste segregation, organic farming and smart living. The QR code gives visitors an interactive explanation of each section. The aim is to show how technology and sustainable practices can work together to create a cleaner and more efficient future.”</p>
+</section>
+</main>
+<script>
+const d={
+solar:["☀️ Solar Power","Solar panels represent conversion of sunlight into electrical energy. In the model, the solar section shows how a renewable source can support city needs.","Benefit: clean, renewable energy and reduced dependence on conventional power sources."],
+wind:["🌬️ Wind Energy","The windmills represent electricity generation from moving air. A motor can be used in the working demonstration to create blade movement.","Benefit: wind is a renewable energy source with no fuel burning during electricity generation."],
+rain:["🌧️ Rainwater Harvesting","Rainwater is collected in a storage area and can be used later. The model shows collection and storage as part of water conservation.","Benefit: reduces wastage of rainwater and supports water availability."],
+water:["💧 Water Pump","The pump section represents moving stored water for useful purposes such as irrigation. The working part can be demonstrated with a motor/pump arrangement.","Benefit: supports efficient water use, especially for agriculture."],
+waste:["♻️ Waste Management","The model separates waste into Wet, Dry, Plastic and Metal categories.","Benefit: segregation at source makes recycling, composting and further processing easier."],
+farm:["🌱 Organic Farming","The farm area represents growing crops using environmentally responsible agricultural practices.","Benefit: encourages healthier soil management and reduces unnecessary environmental impact."],
+biogas:["🟡 Bio-Gas","The bio-gas unit represents producing useful gas from organic material. It connects agriculture and waste resources with energy generation.","Benefit: can turn organic waste into a useful energy resource and reduce waste."],
+house:["🏠 Smart House","The smart house represents technology-supported living. Electrical demonstrations such as lighting can show controlled energy use.","Benefit: improves convenience while encouraging efficient use of electricity."],
+road:["🛣️ Smart Road / Transport","The road represents connected city movement and organized transport. The vehicles help visitors understand how homes, energy, farms and services are linked.","Benefit: planned transport can improve movement and make better use of city infrastructure."]
+};
+function show(k){
+let x=d[k];
+document.getElementById("answer").innerHTML="<h3>"+x[0]+"</h3><p><b>How it works:</b> "+x[1]+"</p><p><b>🌱 Benefit:</b> "+x[2]+"</p><p><b>👀 Now look at the physical model.</b> Find this exact section and demonstrate it.</p>";
+window.scrollTo({top:document.getElementById("answer").offsetTop-20,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
